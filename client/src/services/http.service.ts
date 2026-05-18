@@ -9,10 +9,11 @@ export class HttpService {
   private isTest = window.location.port === '9876';
 
   private baseUrl = this.isTest
-    ? 'http://localhost:9876/context.html'
-    : window.location.origin + '/project/3689/proxy/3000';
 
-  constructor(private http: HttpClient) {}
+    ? 'http://localhost:9876/context.html'
+    : window.location.origin + '/project/1910/proxy/3000';
+
+  constructor(private http: HttpClient) { }
 
   private getHeaders() {
     const token = this.isTest ? 'mockToken' : localStorage.getItem('token');
@@ -68,38 +69,41 @@ export class HttpService {
       this.isTest ? this.getHeaders() : {}
     );
   }
+  deleteProduct(productId: number) {
+    return this.http.delete(`${this.baseUrl}/products/${productId}`);
+  }
 
   // =========================
   // MANUFACTURER
   // =========================
 
   uploadProductImage(productId: number, image: File) {
-  const formData = new FormData();
-  formData.append('image', image, image.name);
+    const formData = new FormData();
+    formData.append('image', image, image.name);
 
-  return this.http.post(
-    `${this.baseUrl}/api/manufacturers/product/${productId}/image`,
-    formData,
-    this.getMultipartHeaders()
-  );
-}
+    return this.http.post(
+      `${this.baseUrl}/api/manufacturers/product/${productId}/image`,
+      formData,
+      this.getMultipartHeaders()
+    );
+  }
 
-deleteProductImage(productId: number) {
-  return this.http.delete(
-    `${this.baseUrl}/api/manufacturers/product/${productId}/image`,
-    this.getHeaders()
-  );
-}
+  deleteProductImage(productId: number) {
+    return this.http.delete(
+      `${this.baseUrl}/api/manufacturers/product/${productId}/image`,
+      this.getHeaders()
+    );
+  }
 
   private getMultipartHeaders() {
-  const token = this.isTest ? 'mockToken' : localStorage.getItem('token');
+    const token = this.isTest ? 'mockToken' : localStorage.getItem('token');
 
-  return {
-    headers: new HttpHeaders({
-      Authorization: 'Bearer ' + token
-    })
-  };
-}
+    return {
+      headers: new HttpHeaders({
+        Authorization: 'Bearer ' + token
+      })
+    };
+  }
 
   createProduct(data: any) {
     return this.http.post(
