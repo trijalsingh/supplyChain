@@ -10,7 +10,11 @@ import { HttpService } from './http.service';
 export class SessionService {
 
   // ✅ 1 minute inactivity timeout
+<<<<<<< HEAD
   private readonly SESSION_TIMEOUT = 20 * 60 * 1000;
+=======
+  private readonly SESSION_TIMEOUT = 10 * 60 * 1000;
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
 
   private timeoutRef: any = null;
   private activitySubscription: Subscription | null = null;

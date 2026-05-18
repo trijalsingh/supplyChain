@@ -336,11 +336,20 @@
 
                     <button class="small-btn delete-action-btn" type="button" (click)="deleteProduct(product)"
                       [disabled]="deletingProductId === product.id">
+<<<<<<< HEAD
                       <span class="mi mi-xs">
+=======
+
+                      <span class="mi mi-xs" [class.spin]="deletingProductId === product.id">
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
                         {{ deletingProductId === product.id ? 'refresh' : 'delete' }}
                       </span>
 
                       {{ deletingProductId === product.id ? 'Deleting...' : 'Delete' }}
+<<<<<<< HEAD
+=======
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
                     </button>
 
                   </div>
@@ -378,4 +387,39 @@
     </section>
 
   </section>
+<div class="confirm-overlay"
+     *ngIf="confirmVisible"
+     style="position: fixed;
+            top:0; left:0; right:0; bottom:0;
+            background: rgba(0,0,0,0.4);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            z-index:9999;">
+
+  <div class="confirm-dialog"
+       style="background:white;
+              padding:20px;
+              border-radius:10px;
+              min-width:300px;
+              text-align:center;">
+
+    <h3>{{ confirmTitle }}</h3>
+    <p>{{ confirmMessage }}</p>
+
+   <div class="confirm-actions">
+
+      <button (click)="onConfirmCancel()">Cancel</button>
+
+      <button (click)="onConfirmYes()"
+              style="background:red;color:white;">
+        Delete
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
 </main>

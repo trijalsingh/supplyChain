@@ -2941,6 +2941,7 @@ td {
   font-size: 13px;
   line-height: 1.45;
   font-weight: 500;
+<<<<<<< HEAD
 }
 
 /* Right action area - one line */
@@ -3024,6 +3025,91 @@ td {
   transform: translateY(-1px);
 }
 
+=======
+}
+
+/* Right action area - one line */
+.compact-topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.compact-topbar-actions>* {
+  flex-shrink: 0;
+}
+
+/* Small user chip */
+.compact-user-chip {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 9px 4px 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .84);
+  border: 1px solid rgba(226, 232, 240, .9);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, .045);
+}
+
+.compact-avatar {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 15px;
+  background: linear-gradient(135deg, var(--primary), var(--cyan));
+}
+
+.compact-user-text span {
+  display: block;
+  color: var(--dark);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -.1px;
+}
+
+.compact-user-text small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: .22px;
+}
+
+/* Small notification button */
+.compact-icon-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(241, 245, 249, .86);
+  border: 1px solid rgba(226, 232, 240, .9);
+  color: var(--text);
+  font-size: 18px;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, .045);
+  transition: .22s ease;
+  position: relative;
+}
+
+.compact-icon-btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
 .compact-icon-btn .notification-dot {
   top: 5px;
   right: 5px;
@@ -3615,4 +3701,65 @@ td {
   color: #94a3b8;
   background: #f1f5f9;
   font-size: 20px;
+<<<<<<< HEAD
 }
+=======
+}
+.table-action-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.action-btn {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-btn {
+  background: #6366f1;
+  color: white;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.action-btn:hover {
+  opacity: 0.85;
+}
+.table-action-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.small-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.edit-action-btn {
+  background: #6366f1;
+  color: #fff;
+}
+
+.delete-action-btn {
+  background: #ef4444;
+  color: #fff;
+}
+
+.small-btn:hover {
+  opacity: 0.85;
+}
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9

@@ -256,4 +256,9 @@ export class ConsumerPlaceOrderComponent implements OnInit {
   goBack(): void {
     this.router.navigate(['/consumer-dashboard']);
   }
+<<<<<<< HEAD
 }
+=======
+}
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9

@@ -29,6 +29,15 @@ export class CreateProductsComponent implements OnInit {
   formMessage = '';
   formMessageError = false;
 
+<<<<<<< HEAD
+=======
+  confirmVisible = false;
+confirmTitle = '';
+confirmMessage = '';
+confirmCallback: (() => void) | null = null;
+
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
   // Image upload
   selectedImage: File | null = null;
   imagePreview: string | null = null;
@@ -61,6 +70,15 @@ export class CreateProductsComponent implements OnInit {
     });
 
     this.loadProducts();
+<<<<<<< HEAD
+=======
+  }
+
+  loadProducts(): void {
+  if (!this.userId) {
+    this.setMessage('User session not found.', true);
+    return;
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
   }
 
   loadProducts(): void {
@@ -71,6 +89,7 @@ export class CreateProductsComponent implements OnInit {
 
     this.loading = true;
 
+<<<<<<< HEAD
     this.http.getProductsByManufacturer(this.userId).subscribe({
       next: (res: any) => {
         this.products = Array.isArray(res) ? res : [];
@@ -81,6 +100,23 @@ export class CreateProductsComponent implements OnInit {
           const product = this.products.find(
             item => Number(item.id) === Number(this.pendingEditProductId)
           );
+=======
+  this.http.getProductsByManufacturer(this.userId).subscribe({
+    next: (res: any) => {
+
+      this.products = Array.isArray(res) ? res : [];
+
+      // ✅ ALWAYS sync filtered list correctly
+      this.applyProductSearch();
+
+      this.loading = false;
+
+      // ✅ EDIT MODE HANDLING
+      if (this.pendingEditProductId !== null) {
+        const product = this.products.find(
+          item => Number(item.id) === Number(this.pendingEditProductId)
+        );
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
 
           if (product) {
             this.editProduct(product);
@@ -95,6 +131,7 @@ export class CreateProductsComponent implements OnInit {
         this.loading = false;
         this.setMessage('Unable to load products.', true);
       }
+<<<<<<< HEAD
     });
   }
 
@@ -232,15 +269,219 @@ export class CreateProductsComponent implements OnInit {
         }
 
         this.setMessage('Product deleted successfully.', false);
-        this.loadProducts();
+=======
+    },
+
+    error: () => {
+      this.products = [];
+      this.filteredProducts = [];
+      this.loading = false;
+      this.setMessage('Unable to load products.', true);
+    }
+  });
+}
+
+
+  onSubmit(): void {
+    if (this.itemForm.invalid) {
+      this.itemForm.markAllAsTouched();
+      this.setMessage('Please fill all required fields correctly.', true);
+      return;
+    }
+
+    if (!this.userId) {
+      this.setMessage('Session not found.', true);
+      return;
+    }
+
+    const payload = {
+      manufacturerId: this.userId,
+      name: this.itemForm.value.name,
+      description: this.itemForm.value.description,
+      price: Number(this.itemForm.value.price),
+      stockQuantity: Number(this.itemForm.value.stockQuantity)
+    };
+
+    this.submitting = true;
+
+   if (this.editingProductId) {
+  this.http.updateProduct(payload, this.editingProductId).subscribe({
+    next: (updatedProduct: any) => {
+      const productId = Number(updatedProduct?.id || this.editingProductId);
+
+      // ✅ CASE 1: New image uploaded
+      if (this.selectedImage) {
+        this.http.uploadProductImage(productId, this.selectedImage).subscribe({
+          next: () => {
+            this.submitting = false;
+            this.setMessage('Product + image updated successfully.', false);
+            this.resetForm();
+            this.loadProducts();
+          },
+          error: () => {
+            this.submitting = false;
+            this.setMessage('Product updated but image upload failed.', true);
+            this.resetForm();
+            this.loadProducts();
+          }
+        });
+        return;
+      }
+
+      // ✅ CASE 2: Remove existing image
+      if (this.removeExistingImage) {
+        this.http.deleteProductImage(productId).subscribe({
+          next: () => {
+            this.submitting = false;
+            this.setMessage('Product updated and image removed.', false);
+            this.resetForm();
+            this.loadProducts();
+          },
+          error: () => {
+            this.submitting = false;
+            this.setMessage('Product updated but image removal failed.', true);
+            this.resetForm();
+            this.loadProducts();
+          }
+        });
+        return;
+      }
+
+      // ✅ CASE 3: Only product updated
+      this.submitting = false;
+      this.setMessage('Product updated successfully.', false);
+      this.resetForm();
+      this.loadProducts();
+    },
+    error: () => {
+      this.submitting = false;
+      this.setMessage('Failed to update product.', true);
+    }
+  });
+
+  return;
+}
+
+
+    this.http.createProduct(payload).subscribe({
+      next: (createdProduct: any) => {
+        const productId = Number(createdProduct?.id);
+
+        if (!productId) {
+          this.submitting = false;
+          this.setMessage('Product created but image upload failed because product id was missing.', true);
+          this.loadProducts();
+          return;
+        }
+
+        this.afterProductSaved(
+          productId,
+          'Product created successfully.'
+        );
       },
       error: () => {
+        this.submitting = false;
+        this.setMessage('Failed to create product.', true);
+      }
+    });
+  }
+
+  afterProductSaved(productId: number, successMessage: string): void {
+    if (this.selectedImage) {
+      this.http.uploadProductImage(productId, this.selectedImage).subscribe({
+        next: () => {
+          this.submitting = false;
+          this.setMessage(`${successMessage} Image uploaded successfully.`, false);
+          this.resetForm();
+          this.loadProducts();
+        },
+        error: () => {
+          this.submitting = false;
+          this.setMessage(`${successMessage} But image upload failed.`, true);
+          this.resetForm();
+          this.loadProducts();
+        }
+      });
+
+      return;
+    }
+
+    if (this.editingProductId && this.removeExistingImage) {
+      this.http.deleteProductImage(productId).subscribe({
+        next: () => {
+          this.submitting = false;
+          this.setMessage(`${successMessage} Image removed successfully.`, false);
+          this.resetForm();
+          this.loadProducts();
+        },
+        error: () => {
+          this.submitting = false;
+          this.setMessage(`${successMessage} But image removal failed.`, true);
+          this.resetForm();
+          this.loadProducts();
+        }
+      });
+
+      return;
+    }
+
+    this.submitting = false;
+    this.setMessage(successMessage, false);
+    this.resetForm();
+    this.loadProducts();
+  }
+  deleteProduct(product: any): void {
+
+  if (!product?.id) {
+    this.setMessage('Product id not found.', true);
+    return;
+  }
+
+  this.confirmTitle = 'Delete Product';
+  this.confirmMessage = `Delete product #${product.id}? This cannot be undone.`;
+
+  this.confirmCallback = () => {
+
+    if (this.deletingProductId) return; // ✅ prevent double click
+
+    this.deletingProductId = product.id;
+
+    this.http.deleteProduct(product.id).subscribe({
+
+      next: () => {
+        console.log('DELETE SUCCESS ✅');
+
+        // ✅ reload from backend (source of truth)
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
+        this.loadProducts();
+
+        this.deletingProductId = null;
+        this.setMessage('Product deleted successfully.', false);
+      },
+
+      error: () => {
+<<<<<<< HEAD
         this.deletingProductId = null;
         this.setMessage('Failed to delete product.', true);
       }
     });
   }
 
+=======
+        console.log('DELETE ERROR ❌');
+
+        this.deletingProductId = null;
+        this.setMessage('Failed to delete product.', true);
+      }
+
+    });
+  };
+
+  this.confirmVisible = true;
+}
+
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
   onImageSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
 
@@ -290,11 +531,19 @@ export class CreateProductsComponent implements OnInit {
     const pathname = window.location.pathname;
 
     const match = pathname.match(/(\/project\/\d+)\/proxy\/\d+/);
+<<<<<<< HEAD
 
     if (match && match[1]) {
       return `${origin}${match[1]}/proxy/3000`;
     }
 
+=======
+
+    if (match && match[1]) {
+      return `${origin}${match[1]}/proxy/3000`;
+    }
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
     return `${origin}/project/1910/proxy/3000`;
   }
 
@@ -375,12 +624,21 @@ export class CreateProductsComponent implements OnInit {
   cancelEdit(): void {
     this.resetForm();
     this.setMessage('Edit cancelled.', false);
+<<<<<<< HEAD
   }
 
   goBack(): void {
     this.router.navigate(['/manufacturer-dashboard']);
   }
 
+=======
+  }
+
+  goBack(): void {
+    this.router.navigate(['/manufacturer-dashboard']);
+  }
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
   onProductSearch(value: string): void {
     this.productSearch = value;
     this.applyProductSearch();
@@ -404,6 +662,7 @@ export class CreateProductsComponent implements OnInit {
         .map(v => String(v ?? '').toLowerCase())
         .join(' ')
         .includes(q)
+<<<<<<< HEAD
     );
   }
 
@@ -418,6 +677,22 @@ export class CreateProductsComponent implements OnInit {
     );
   }
 
+=======
+    );
+  }
+
+  get productCount(): number {
+    return this.products.length;
+  }
+
+  get totalStock(): number {
+    return this.products.reduce(
+      (s, p) => s + Number(p.stockQuantity || 0),
+      0
+    );
+  }
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
   get inventoryValue(): number {
     return this.products.reduce(
       (s, p) => s + Number(p.price || 0) * Number(p.stockQuantity || 0),
@@ -461,7 +736,33 @@ export class CreateProductsComponent implements OnInit {
 
     return Math.min(Math.round((s / Math.max(avg, 1)) * 100), 100);
   }
+<<<<<<< HEAD
   getStockIcon(qty: number): string {
     return qty === 0 ? 'error' : qty < 10 ? 'warning' : 'check_circle';
   }
 }
+=======
+onConfirmYes(): void {
+
+  console.log('CONFIRM CLICKED ✅'); // ✅ ADD THIS
+
+  this.confirmVisible = false;
+
+  if (this.confirmCallback) {
+    this.confirmCallback();
+    this.confirmCallback = null;
+  }
+}
+
+
+onConfirmCancel(): void {
+  this.confirmVisible = false;
+  this.confirmCallback = null;
+}
+
+  getStockIcon(qty: number): string {
+    return qty === 0 ? 'error' : qty < 10 ? 'warning' : 'check_circle';
+  }
+}
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9

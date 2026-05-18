@@ -160,6 +160,7 @@
           />
           <span class="slider"></span>
         </label>
+<<<<<<< HEAD
       </div>
 
       <div class="secure-status">
@@ -168,6 +169,16 @@
         <span>JWT secured consumer access</span>
       </div>
 
+=======
+      </div>
+
+      <div class="secure-status">
+        <span class="secure-dot"></span>
+        <span class="mi mi-xs">verified_user</span>
+        <span>JWT secured consumer access</span>
+      </div>
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
     </aside>
 
     <!-- MAIN PANEL -->
@@ -523,6 +534,7 @@
 
           </article>
 
+<<<<<<< HEAD
         </div>
 
         <div
@@ -532,6 +544,17 @@
           <p>{{ inventorySearch ? 'No products match your search.' : 'No products available right now.' }}</p>
         </div>
 
+=======
+        </div>
+
+        <div
+          class="empty-state browse-empty-state"
+          *ngIf="!loadingInventory && filteredInventories.length === 0">
+          <span class="mi empty-icon">shopping_bag</span>
+          <p>{{ inventorySearch ? 'No products match your search.' : 'No products available right now.' }}</p>
+        </div>
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
         <div class="empty-state browse-empty-state" *ngIf="loadingInventory">
           <span class="mi spin">refresh</span>
           Loading products...
@@ -990,4 +1013,8 @@
 
     </section>
   </section>
+<<<<<<< HEAD
 </main>
+=======
+</main>
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9

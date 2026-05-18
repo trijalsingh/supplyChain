@@ -161,6 +161,7 @@ export class ManufacturerDashboardComponent implements OnInit {
   }
 
   /* ═════════ BASIC GETTERS ═════════ */
+<<<<<<< HEAD
 
   get productCount(): number {
     return this.products.length;
@@ -170,12 +171,24 @@ export class ManufacturerDashboardComponent implements OnInit {
     return this.products.reduce((s, p) => s + Number(p.stockQuantity || 0), 0);
   }
 
+=======
+
+  get productCount(): number {
+    return this.products.length;
+  }
+
+  get totalStock(): number {
+    return this.products.reduce((s, p) => s + Number(p.stockQuantity || 0), 0);
+  }
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
   get inventoryValue(): number {
     return this.products.reduce(
       (s, p) => s + Number(p.price || 0) * Number(p.stockQuantity || 0),
       0
     );
   }
+<<<<<<< HEAD
 
   get lowStockCount(): number {
     return this.products.filter(p => Number(p.stockQuantity || 0) < 10).length;
@@ -205,6 +218,37 @@ export class ManufacturerDashboardComponent implements OnInit {
     return this.receivedOrders.filter(o => this.normalizeStatus(o.status) === 'CANCELLED').length;
   }
 
+=======
+
+  get lowStockCount(): number {
+    return this.products.filter(p => Number(p.stockQuantity || 0) < 10).length;
+  }
+
+  get lowStockProducts(): any[] {
+    return this.products.filter(p => Number(p.stockQuantity || 0) < 10);
+  }
+
+  get receivedOrderCount(): number {
+    return this.receivedOrders.length;
+  }
+
+  get pendingOrderCount(): number {
+    return this.receivedOrders.filter(o => this.normalizeStatus(o.status) === 'PENDING').length;
+  }
+
+  get shippedOrderCount(): number {
+    return this.receivedOrders.filter(o => this.normalizeStatus(o.status) === 'SHIPPED').length;
+  }
+
+  get deliveredOrderCount(): number {
+    return this.receivedOrders.filter(o => this.normalizeStatus(o.status) === 'DELIVERED').length;
+  }
+
+  get cancelledOrderCount(): number {
+    return this.receivedOrders.filter(o => this.normalizeStatus(o.status) === 'CANCELLED').length;
+  }
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
   get unreadCount(): number {
     return this.pendingOrderCount + this.lowStockCount;
   }
@@ -575,6 +619,7 @@ export class ManufacturerDashboardComponent implements OnInit {
       error: (err: any) => {
         this.showToast(err?.error?.message || 'Failed to update.', true);
       }
+<<<<<<< HEAD
     });
   }
 
@@ -592,6 +637,25 @@ export class ManufacturerDashboardComponent implements OnInit {
     });
   }
 
+=======
+    });
+  }
+
+  /* ═════════ NAVIGATION ═════════ */
+
+  goToCreateProduct(): void {
+    this.router.navigate(['/create-product']);
+  }
+
+  editProduct(product: any): void {
+    this.router.navigate(['/create-product'], {
+      queryParams: {
+        editProductId: product.id
+      }
+    });
+  }
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
   openProductDetails(product: any): void {
     this.editProduct(product);
   }
@@ -634,6 +698,8 @@ export class ManufacturerDashboardComponent implements OnInit {
           ? 'status-cancelled'
           : 'status-pending';
   }
+<<<<<<< HEAD
+=======
 
   getProductName(product: any): string {
     return product
@@ -679,4 +745,90 @@ export class ManufacturerDashboardComponent implements OnInit {
       this.toastVisible = false;
     }, 3200);
   }
+
+
+  deletingProductId: number | null = null;
+deleteProduct(product: any): void {
+
+  if (!product?.id) return;
+
+  this.confirmTitle = 'Delete Product';
+  this.confirmMessage = `Delete product #${product.id}?`;
+
+  this.confirmCallback = () => {
+
+    this.deletingProductId = product.id;
+
+    this.http.deleteProduct(product.id).subscribe({
+
+      next: () => {
+
+        // ✅ remove after success
+        this.products = this.products.filter(p => p.id !== product.id);
+        this.filteredProducts = [...this.products];
+
+        this.deletingProductId = null;
+
+        this.showToast('Product deleted successfully.');
+      },
+
+      error: () => {
+        this.deletingProductId = null;
+        this.showToast('Failed to delete product.', true);
+      }
+
+    });
+  };
+
+  this.confirmVisible = true;
+}
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
+
+  getProductName(product: any): string {
+    return product
+      ? product.name || `Product #${product.id || 'N/A'}`
+      : 'N/A';
+  }
+
+  getWholesalerName(user: any): string {
+    return user
+      ? user.username || user.email || `User #${user.id}`
+      : 'Wholesaler';
+  }
+
+  getStockPercent(product: any): number {
+    const stock = Number(product?.stockQuantity ?? 0);
+
+    const avg =
+      this.totalStock > 0 && this.productCount > 0
+        ? this.totalStock / this.productCount
+        : 100;
+
+<<<<<<< HEAD
+    return Math.min(Math.round((stock / Math.max(avg, 1)) * 100), 100);
+  }
+
+  getStockStatusLabel(qty: number): string {
+    return qty === 0 ? 'Out of Stock' : qty < 10 ? 'Low Stock' : 'In Stock';
+  }
+
+  formatCurrency(value: any): string {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(Number(value || 0));
+  }
+
+  showToast(message: string, isError = false): void {
+    this.toastMessage = message;
+    this.toastError = isError;
+    this.toastVisible = true;
+
+    setTimeout(() => {
+      this.toastVisible = false;
+    }, 3200);
+  }
+=======
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
 }

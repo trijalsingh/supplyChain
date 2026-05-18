@@ -453,6 +453,7 @@
 
           </div>
 
+<<<<<<< HEAD
         </div>
 
         <!-- PRODUCT SUMMARY STRIP -->
@@ -645,6 +646,216 @@
           </div>
         </div>
 
+=======
+        </div>
+
+        <!-- PRODUCT SUMMARY STRIP -->
+        <section class="products-summary-strip">
+
+          <article class="product-summary-card">
+            <div class="psc-icon blue">
+              <span class="mi">inventory_2</span>
+            </div>
+
+            <div>
+              <span class="psc-label">Total Products</span>
+              <strong>{{ productCount }}</strong>
+            </div>
+          </article>
+
+          <article class="product-summary-card">
+            <div class="psc-icon cyan">
+              <span class="mi">warehouse</span>
+            </div>
+
+            <div>
+              <span class="psc-label">Total Stock</span>
+              <strong>{{ totalStock | number }}</strong>
+            </div>
+          </article>
+
+          <article class="product-summary-card">
+            <div class="psc-icon purple">
+              <span class="mi">currency_rupee</span>
+            </div>
+
+            <div>
+              <span class="psc-label">Inventory Value</span>
+              <strong>{{ formatCurrency(inventoryValue) }}</strong>
+            </div>
+          </article>
+
+          <article class="product-summary-card">
+            <div class="psc-icon amber">
+              <span class="mi">warning</span>
+            </div>
+
+            <div>
+              <span class="psc-label">Low Stock</span>
+              <strong>{{ lowStockCount }}</strong>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- PRODUCTS TABLE -->
+        <div class="table-card products-table-card">
+          <div class="responsive-table products-responsive-table">
+
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Description</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr *ngFor="let product of filteredProducts"
+                  [class.row-low-stock]="(product.stockQuantity || 0) > 0 && (product.stockQuantity || 0) < 10"
+                  [class.row-out-stock]="(product.stockQuantity || 0) === 0">
+
+                  <td>
+                    <span class="id-badge">#{{ product.id }}</span>
+                  </td>
+
+                  <td>
+                    <div class="table-img-wrap products-img-wrap">
+                      <img *ngIf="product.imageUrl" [src]="getImageUrl(product.imageUrl)" alt="product"
+                        class="table-product-img products-table-img" (error)="onProductImageError(product)" />
+
+                      <div *ngIf="!product.imageUrl" class="table-img-placeholder products-img-placeholder">
+                        <span class="mi">image</span>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <div class="product-name-cell products-name-cell">
+                      <div class="product-mini-icon products-mini-icon">
+                        <span class="mi">category</span>
+                      </div>
+
+                      <div class="product-title-meta">
+                        <span class="product-title">
+                          {{ product.name || 'Unnamed' }}
+                        </span>
+                        <small>Manufacturer item</small>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span class="desc-cell products-desc-cell">
+                      {{ product.description || '-' }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <strong class="price-text products-price-text">
+                      {{ formatCurrency(product.price) }}
+                    </strong>
+                  </td>
+
+                  <td>
+                    <div class="stock-cell products-stock-cell">
+                      <div class="stock-value-row">
+                        <span>{{ product.stockQuantity || 0 }}</span>
+                        <small>units</small>
+                      </div>
+
+                      <div class="mini-stock-bar products-stock-bar">
+                        <div class="mini-stock-fill" [class.critical]="(product.stockQuantity || 0) === 0"
+                          [class.warning]="(product.stockQuantity || 0) > 0 && (product.stockQuantity || 0) < 10"
+                          [class.healthy]="(product.stockQuantity || 0) >= 10"
+                          [style.width.%]="getStockPercent(product)">
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span class="status-pill products-status-pill"
+                      [class.status-critical]="(product.stockQuantity || 0) === 0"
+                      [class.status-pending]="(product.stockQuantity || 0) > 0 && (product.stockQuantity || 0) < 10"
+                      [class.status-delivered]="(product.stockQuantity || 0) >= 10">
+                      <span class="mi mi-xs">
+                        {{
+                        (product.stockQuantity || 0) === 0
+                        ? 'error'
+                        : (product.stockQuantity || 0) < 10 ? 'warning' : 'check_circle' }} </span>
+
+                          {{ getStockStatusLabel(product.stockQuantity || 0) }}
+                      </span>
+                  </td>
+
+                  <td>
+<div class="table-action-group">
+
+  <button class="action-btn edit-btn"
+    (click)="editProduct(product)">
+    <span class="mi">edit</span>
+  </button>
+<button class="small-btn delete-action-btn"
+  (click)="deleteProduct(product)"
+  [disabled]="deletingProductId === product.id">
+
+  <span class="mi mi-xs" [class.spin]="deletingProductId === product.id">
+    {{ deletingProductId === product.id ? 'refresh' : 'delete' }}
+  </span>
+
+  {{ deletingProductId === product.id ? 'Deleting...' : 'Delete' }}
+
+</button>
+
+</div>
+
+</td>
+
+
+                </tr>
+
+                <tr *ngIf="loadingProducts">
+                  <td colspan="8">
+                    <div class="empty-state products-empty-state">
+                      <span class="mi spin">refresh</span>
+                      Loading products...
+                    </div>
+                  </td>
+                </tr>
+
+                <tr *ngIf="!loadingProducts && filteredProducts.length === 0">
+                  <td colspan="8">
+                    <div class="empty-state products-empty-state">
+                      <span class="mi empty-icon">inbox</span>
+
+                      <p>
+                        {{ productSearch ? 'No matching products found.' : 'No products yet.' }}
+                      </p>
+
+                      <button class="primary-btn empty-create-btn" type="button" *ngIf="!productSearch"
+                        (click)="goToCreateProduct()">
+                        <span class="mi mi-sm">add</span>
+                        Create Product
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
       </div>
 
 

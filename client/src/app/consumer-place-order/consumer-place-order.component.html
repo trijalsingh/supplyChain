@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <main class="consumer-page">
 
   <section class="dashboard-shell">
@@ -29,6 +30,40 @@
                 stroke-width="2"
               />
 
+=======
+
+<main class="consumer-page">
+
+  <section class="dashboard-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- BRAND -->
+      <div class="brand-area">
+        <div class="brand-lockup">
+
+          <div class="brand-logo" aria-label="Nexus logo">
+            <svg class="nexus-svg-logo" viewBox="0 0 96 96" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="consumerPlaceOrderLogoBg" x1="18" y1="14" x2="78" y2="84">
+                  <stop offset="0%" stop-color="#b8bac3" />
+                  <stop offset="100%" stop-color="#8f929d" />
+                </linearGradient>
+              </defs>
+
+              <rect
+                x="6"
+                y="6"
+                width="84"
+                height="84"
+                rx="24"
+                fill="url(#consumerPlaceOrderLogoBg)"
+                stroke="rgba(255,255,255,.42)"
+                stroke-width="2"
+              />
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
               <path
                 d="M48 27 L72 40.5 L72 65.5 L48 79 L24 65.5 L24 40.5 Z"
                 fill="none"
@@ -36,6 +71,7 @@
                 stroke-width="5"
                 stroke-linejoin="round"
               />
+<<<<<<< HEAD
 
               <path
                 d="M24 40.5 L48 54 L72 40.5"
@@ -47,6 +83,19 @@
               />
 
               <path
+=======
+
+              <path
+                d="M24 40.5 L48 54 L72 40.5"
+                fill="none"
+                stroke="#050505"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <path
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
                 d="M48 54 L48 79"
                 fill="none"
                 stroke="#050505"
@@ -83,6 +132,7 @@
             <span class="mi">shopping_bag</span>
           </span>
           <span class="nav-text">Browse Products</span>
+<<<<<<< HEAD
 
           <span class="nav-badge" *ngIf="inventories.length > 0">
             {{ inventories.length }}
@@ -139,6 +189,64 @@
           <p>Select wholesaler inventory, enter quantity, and submit your order.</p>
         </div>
 
+=======
+
+          <span class="nav-badge" *ngIf="inventories.length > 0">
+            {{ inventories.length }}
+          </span>
+        </button>
+
+        <button class="nav-link active" type="button">
+          <span class="nav-icon">
+            <span class="mi">add_shopping_cart</span>
+          </span>
+          <span class="nav-text">Place Order</span>
+        </button>
+
+        <button class="nav-link" type="button" (click)="goBack()">
+          <span class="nav-icon">
+            <span class="mi">receipt_long</span>
+          </span>
+          <span class="nav-text">My Orders</span>
+        </button>
+
+        <button class="nav-link" type="button" (click)="goBack()">
+          <span class="nav-icon">
+            <span class="mi">analytics</span>
+          </span>
+          <span class="nav-text">Analytics</span>
+        </button>
+
+        <button class="nav-link" type="button" (click)="loadInventories()">
+          <span class="nav-icon">
+            <span class="mi">refresh</span>
+          </span>
+          <span class="nav-text">Refresh</span>
+        </button>
+
+      </nav>
+
+      <div class="secure-status">
+        <span class="secure-dot"></span>
+        <span class="mi mi-xs">verified_user</span>
+        <span>JWT secured consumer access</span>
+      </div>
+
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <section class="main-panel">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+
+        <div class="topbar-title-block">
+          <span class="page-kicker">SupplyFlow Nexus</span>
+          <h2>Place Order</h2>
+          <p>Select wholesaler inventory, enter quantity, and submit your order.</p>
+        </div>
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
         <div class="topbar-actions">
 
           <div class="user-chip">
@@ -211,10 +319,17 @@
 
       <!-- ORDER WORKSPACE -->
       <section class="order-workspace">
+<<<<<<< HEAD
 
         <!-- SELECTED PRODUCT -->
         <article class="order-form-card">
 
+=======
+
+        <!-- SELECTED PRODUCT -->
+        <article class="order-form-card">
+
+>>>>>>> fc25daf6db123e00dfadcd1518bfda23393859e9
           <div class="card-heading">
             <div>
               <span class="section-label">Order Details</span>
